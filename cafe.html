@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Notre Café — Notre Atelier Sucré</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="cafe.css">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="index.html"><span class="brand-mark">AS</span><span>Notre Atelier Sucré</span></a>
+    <button class="menu-toggle" type="button" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
+    <nav class="nav"><a href="index.html">Accueil</a><a href="cafe.html">Notre café</a><a href="index.html#creations">Créations</a><a href="index.html#personnaliser">Personnaliser</a><a class="nav-button" href="index.html#contact">Nous contacter</a></nav>
+  </header>
+
+  <main>
+    <section class="cafe-hero">
+      <div class="cafe-hero-content">
+        <p class="eyebrow">Notre café &amp; salon de thé</p>
+        <h1>Des moments doux,<br>autour d’une table.</h1>
+        <p>Installez-vous dans notre cocon, savourez une pâtisserie maison et laissez le temps ralentir.</p>
+        <a class="button button-primary" href="#reservations">Réserver une table</a>
+      </div>
+      <div class="cafe-hero-image"><img src="images/CAFÉ.jpg" alt="Intérieur chaleureux de notre café"></div>
+    </section>
+
+    <section class="cafe-intro section">
+      <div class="section-heading"><p class="eyebrow">Bienvenue chez nous</p><h2>Une pause gourmande<br>à tout moment de la journée</h2></div>
+      <div class="cafe-features">
+        <article><span>01</span><h3>Café fraîchement torréfié</h3><p>Nos cafés sont préparés avec des grains sélectionnés pour accompagner parfaitement nos douceurs.</p></article>
+        <article><span>02</span><h3>Pâtisseries faites maison</h3><p>Gâteaux du jour, tartes fruitées et petites gourmandises préparées dans notre atelier.</p></article>
+        <article><span>03</span><h3>Ambiance chaleureuse</h3><p>Un lieu calme et élégant pour un rendez-vous, une pause entre amis ou un doux moment seul.</p></article>
+      </div>
+    </section>
+
+    <section class="celebrations" id="festivites">
+      <div class="celebration-image"><img src="images/GATEAU MARIAGE.jpg" alt="Gâteau de mariage élégant"></div>
+      <div class="celebration-content">
+        <p class="eyebrow">Fêtes &amp; célébrations</p>
+        <h2>Fêtons vos plus beaux<br><em>moments ensemble</em></h2>
+        <p>Anniversaire, mariage, baby shower ou simple fête entre amis : nous imaginons une table douce, élégante et entièrement personnalisée.</p>
+        <ul>
+          <li>Gâteaux sur mesure</li>
+          <li>Brunchs et mignardises</li>
+          <li>Décoration florale et théme personnalisé</li>
+          <li>Photobooth et coin boissons</li>
+        </ul>
+        <a class="button button-primary" href="#reservations">Préparer ma fête</a>
+      </div>
+    </section>
+
+    <section class="private-events section">
+      <div class="section-heading"><p class="eyebrow">À chaque occasion son décor</p><h2>Nos types de célébrations</h2></div>
+      <div class="event-grid">
+        <article><img src="fete.jpg" alt="Table de fête d'anniversaire"><h3>Anniversaires</h3><p>Des enfants aux grandes occasions, créez une fête à son image.</p></article>
+        <article><img src="images/weeding.jpg" alt="Décoration de mariage élégante"><h3>Mariages</h3><p>Une célébration intime avec nos créations florales et gourmandes.</p></article>
+        <article><img src="images/amis.jpg" alt="Moment gourmand entre amis"><h3>Rendez-vous entre amis</h3><p>Un brunch, un goûter ou une soirée pour partager de bons moments.</p></article>
+      </div>
+    </section>
+
+    <section class="reservation section" id="reservations">
+      <div class="reservation-card">
+        <div><p class="eyebrow">Réservez votre moment</p><h2>Une table pour deux,<br>ou toute une fête</h2></div>
+        <form id="reservationForm">
+          <label>Votre nom<input type="text" name="name" required placeholder="Ex. Camille Dupont"></label>
+          <label>Date<input type="date" name="date" required></label>
+          <label>Nombre de personnes<select name="guests"><option>2 personnes</option><option>4 personnes</option><option>6 personnes</option><option>8 personnes ou plus</option></select></label>
+          <button class="button button-light" type="submit">Envoyer la demande</button>
+          <p class="form-success" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="footer-brand"><span class="brand-mark">AS</span><strong>Notre Atelier Sucré</strong></div><p>Gâteaux faits avec amour, pour vos moments précieux.</p><a href="mailto:bonjour@atelier-sucre.fr">bonjour@atelier-sucre.fr</a><small>© 2026 Notre Atelier Sucré</small></footer>
+  <script>
+    const toggle=document.querySelector('.menu-toggle'),nav=document.querySelector('.nav');
+    toggle.addEventListener('click',()=>{const open=nav.classList.toggle('is-open');toggle.setAttribute('aria-expanded',open)});
+    document.querySelectorAll('.nav a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('is-open');toggle.setAttribute('aria-expanded','false')}));
+    document.querySelector('#reservationForm').addEventListener('submit',event=>{event.preventDefault();event.currentTarget.querySelector('.form-success').textContent='Merci ! Nous vous confirmerons bientôt votre réservation.';event.currentTarget.reset();});
+  </script>
+</body>
+</html>
